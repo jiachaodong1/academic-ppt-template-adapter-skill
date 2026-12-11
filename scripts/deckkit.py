@@ -621,22 +621,32 @@ def estimate_height(meas, paragraphs, width_in, base_sizes, scale, family, line_
 
 def fit_paragraphs(meas, paragraphs, box_w_in, box_h_in, base_sizes, family,
                    min_pt=14.0, factors=None):
-    """Return (scale, overflow, estimate_details, chosen_sizes)."""
+    """Return (scale, overflow, estimate_details, chosen_sizes).
+
+    The scale may exceed 1.0 when the template's inherited style is itself
+    below the readable floor: the floor wins over inheritance, and the caller
+    paginates rather than shrinking below it. Without this, a template whose
+    body style is 12 pt could only "fit" by writing 6-12 pt text.
+    """
     factors = factors or [1.0, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5]
+    levels = [min(int(p.get("level", 0)), 4) for p in paragraphs
+              if p.get("text", "").strip()]
+    required = max([min_pt / max(1.0, base_sizes.get(l, 18)) for l in levels] + [1.0])
+    cand = sorted({round(x, 3) for x in
+                   list(factors) + [required, required + 0.05, required + 0.1,
+                                    required + 0.15, required + 0.2, required + 0.3]})
+    cand = [f for f in cand if f >= required - 0.001]
     last = None
-    for f in factors:
-        sizes_ok = all(base_sizes.get(min(int(p.get("level", 0)), 4), 18) * f >= min_pt - 0.01
-                       for p in paragraphs if p.get("text", "").strip())
-        if not sizes_ok:
-            continue
+    for f in cand:
         height, details = estimate_height(meas, paragraphs, box_w_in, base_sizes, f, family)
         chosen = {k: round(v * f, 1) for k, v in base_sizes.items()}
         last = (f, height, details, chosen)
         if height <= box_h_in - 0.02:
             return f, False, details, chosen, height
     if last is None:
-        height, details = estimate_height(meas, paragraphs, box_w_in, base_sizes, 0.5, family)
-        return 0.5, True, details, {k: round(v * 0.5, 1) for k, v in base_sizes.items()}, height
+        f = required
+        height, details = estimate_height(meas, paragraphs, box_w_in, base_sizes, f, family)
+        return f, True, details, {k: round(v * f, 1) for k, v in base_sizes.items()}, height
     f, height, details, chosen = last
     return f, True, details, chosen, height
 

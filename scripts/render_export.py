@@ -169,13 +169,15 @@ def verify(pptx_path, pdf_path, plan, manifest, outdir, dpi):
     for pno in range(len(doc)):
         page = doc[pno]
         ptext = page_text_norm(page)
+        ptext_flat = re.sub(r"\s+", "", ptext)
         exp_slide = exp[pno] if pno < len(exp) else {"texts": [], "pictures": []}
         missing = []
         for chunk in exp_slide["texts"]:
             n = norm_text(chunk)
             if len(n) < 5:
                 continue
-            if n not in ptext:
+            # CJK renders wrap between characters; compare with all whitespace removed
+            if n not in ptext and re.sub(r"\s+", "", n) not in ptext_flat:
                 # tolerate line-break/hyphenation extraction differences via token overlap
                 toks = [t for t in re.findall(r"[a-z0-9%.+]+", n) if len(t) > 1]
                 found = sum(1 for t in toks if t in ptext)

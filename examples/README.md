@@ -12,7 +12,6 @@ paper's numbers, authors and venue are fictional; do not cite them.
 | `selftest_result.json` | `result.json` (status `partial` only because the test machine lacks the theme's declared CJK font; all 10 gates pass) |
 | `selftest_evidence_map.md` | per-slide evidence table produced by `make_evidence.py` |
 | `selftest_audit.md` | gate summary produced by `audit_deck.py` |
-| `previews/slide-01.svg`, `previews/slide-06.svg`, `previews/slide-08.svg` | real rendered pages (cover, figure, table) converted from the verified PDF (text SVG, no binary) |
 
 ## Invocation used
 
@@ -46,3 +45,5 @@ is a real export limitation and must not be reported as `success`.
 The refreshed `selftest_*` files and three SVG previews were produced by the
 current pipeline (auto_plan draft) on the synthetic paper + template; they are
 synthetic examples, not formal case results.
+
+Page previews are produced at runtime by `render_export.py` under the output `previews/` directory (PNG), not shipped in this package.

@@ -179,7 +179,7 @@ class DeckBuilder:
             self.meas, [{"text": title_text}], rect[2], rect[3], base_sizes,
             self.theme_fonts()[0], min_pt=min_pt,
             factors=[1.0, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6])
-        explicit = scale < 0.999
+        explicit = abs(scale - 1.0) > 0.001
         dk.fill_paragraphs(ph.text_frame, [{"text": title_text}], base_sizes=base_sizes,
                            scale=scale, kind="major", explicit_size=explicit)
         if overflow:
@@ -207,7 +207,7 @@ class DeckBuilder:
                 self.meas, [{"text": text}], rect[2], rect[3], base_sizes,
                 self.theme_fonts()[1], min_pt=12)
             dk.fill_paragraphs(ph.text_frame, [{"text": text}], base_sizes=base_sizes,
-                               scale=scale, explicit_size=scale < 0.999)
+                               scale=scale, explicit_size=abs(scale - 1.0) > 0.001)
             return {"method": "placeholder", "idx": ph.placeholder_format.idx,
                     "scale": scale, "overflow": overflow}
         rect = [self.slide_w * 0.12, self.slide_h * 0.55, self.slide_w * 0.76, 1.4]
@@ -224,36 +224,41 @@ class DeckBuilder:
             self.meas, paragraphs, rect[2], rect[3], base_sizes,
             self.theme_fonts()[1], min_pt=min_pt)
         dk.fill_paragraphs(ph.text_frame, paragraphs, base_sizes=base_sizes,
-                           scale=scale, explicit_size=scale < 0.999)
+                           scale=scale, explicit_size=abs(scale - 1.0) > 0.001)
         self.log["decisions"].append({
             "slide": slide_index, "decision": "body_fit",
             "placeholder_idx": ph.placeholder_format.idx,
             "base_pt_l1": base_sizes.get(0), "chosen_scale": scale,
             "overflow": overflow, "estimated_height_in": round(height, 2),
             "box_h_in": rect[3], "paragraphs": len(paragraphs),
-            "explicit_font_size": scale < 0.999})
+            "explicit_font_size": abs(scale - 1.0) > 0.001})
         if overflow:
             self.warn(f"body still overflows at {min_pt}pt after fit", slide_index)
         return {"overflow": overflow, "scale": scale, "rect": rect,
                 "base_sizes": base_sizes, "height": height, "details": details}
 
     def paginate(self, paragraphs, rect, base_sizes, family):
-        """Split paragraphs so each part fits at the minimum legible size."""
+        """Split paragraphs so each part fits at the minimum legible size.
+
+        If the template's inherited base is below the floor, the scale goes
+        above 1.0 (the floor wins) and the text is split across slides.
+        """
         min_pt = float(self.plan["meta"].get("min_body_pt", 14))
-        # find the scale at the floor
-        floor = min(1.0, min((base_sizes.get(min(int(p.get("level", 0)), 4), 18)
-                              for p in paragraphs), default=18) and 1.0)
-        fit_scale = None
-        for f in [1.0, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6]:
-            if all(base_sizes.get(min(int(p.get("level", 0)), 4), 18) * f >= min_pt - 0.01
-                   for p in paragraphs):
-                h, _ = dk.estimate_height(self.meas, paragraphs, rect[2], base_sizes, f, family)
-                if h <= rect[3] - 0.02:
-                    return [paragraphs], f, False
-                fit_scale = f
-        if fit_scale is None:
-            fit_scale = 0.5
-        # greedily pack at fit_scale
+        levels = [min(int(p.get("level", 0)), 4) for p in paragraphs
+                  if p.get("text", "").strip()]
+        required = max([min_pt / max(1.0, base_sizes.get(l, 18)) for l in levels]
+                       + [1.0])
+        cand = sorted({round(x, 3) for x in
+                       [1.0, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6,
+                        required, required + 0.05, required + 0.1,
+                        required + 0.15, required + 0.2]})
+        cand = [f for f in cand if f >= required - 0.001]
+        fit_scale = required
+        for f in cand:
+            h, _ = dk.estimate_height(self.meas, paragraphs, rect[2], base_sizes, f, family)
+            if h <= rect[3] - 0.02:
+                return [paragraphs], f, False
+        # greedily pack at the smallest allowed scale
         parts, current = [], []
         for p in paragraphs:
             trial = current + [p]

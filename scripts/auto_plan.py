@@ -41,7 +41,7 @@ CN_HEAD_RE = re.compile(
     r"^\s*(?:(?P<num>\d+(?:\.\d+)*)[.)、．]?\s*)?"
     r"(?P<name>" + CN_WORDS + r")(?P<rest>[^\n]*)$")
 MD_RE = re.compile(r"^(#{1,6})\s*(.+?)\s*#*\s*$")
-SENT_SPLIT = re.compile(r"(?<=[.!?。！？])\s+|\n+")
+SENT_SPLIT = re.compile(r"(?<=[。！？])|(?<=[.!?])\s+|\n+")
 SKIP_SECTIONS = re.compile(
     r"^(references|acknowledg|funding|conflict|supplement|参考文献|致谢|基金|利益冲突)", re.I)
 NUM_RE = re.compile(r"\d")
@@ -178,7 +178,8 @@ def page_sections(source):
 
 AFFIL_RE = re.compile(
     r"(?i)\b(university|universit[äé]t|institute|institut|department|laborator|"
-    r"corresponding author|e-?mail|orcid|@)\b")
+    r"corresponding author|e-?mail|orcid|@)\b|大学|学院|研究所|研究院|"
+    r"通讯作者|通信作者|邮箱")
 
 
 def pick_bullets(text, want=4):
@@ -189,7 +190,9 @@ def pick_bullets(text, want=4):
     scored = []
     for i, s in enumerate(sents):
         words = s.split()
-        if len(words) < 6:
+        cjk = len(re.findall(r"[\u4e00-\u9fff]", s))
+        # CJK sentences have no spaces; count characters instead of words
+        if len(words) < 6 and cjk < 12:
             continue
         # author/affiliation lines are never slide bullets
         if AFFIL_RE.search(s) and not NUM_RE.search(s):
@@ -316,7 +319,7 @@ def build_plan(case_json, source_index, case_id, max_slides):
     reserve_closing = 1 if sections else 0
     content_budget = max(1, budget - len(fig_slides)
                          - (1 if table_slide else 0) - reserve_closing)
-    closing_re = re.compile(r"conclusion|summary|outlook", re.I)
+    closing_re = re.compile(r"conclusion|summary|outlook|结论|总结|结语", re.I)
     picked_sections = [s for s in sections[: content_budget + 3]
                        if not SKIP_SECTIONS.match(s.get("heading", ""))
                        and not closing_re.search(s.get("heading", ""))]
@@ -341,11 +344,16 @@ def build_plan(case_json, source_index, case_id, max_slides):
 
     # closing slide: last conclusion-like section, else the last body section
     closing = None
-    for sec in reversed(sections):
-        if SKIP_SECTIONS.match(sec.get("heading", "")):
-            continue
-        if re.search(r"conclusion|discussion|summary|limitation", sec.get("heading", ""), re.I):
-            closing = sec
+    strong = re.compile(r"conclusion|summary|outlook|结论|总结|结语", re.I)
+    weak = re.compile(r"discussion|limitations?|讨论|局限", re.I)
+    for pattern in (strong, weak):
+        for sec in reversed(sections):
+            if SKIP_SECTIONS.match(sec.get("heading", "")):
+                continue
+            if pattern.search(sec.get("heading", "")):
+                closing = sec
+                break
+        if closing is not None:
             break
     if closing is None and body_sections:
         closing = body_sections[-1]
