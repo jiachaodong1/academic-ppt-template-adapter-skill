@@ -95,7 +95,7 @@ def main():
 
     # 1. package contract
     files = [p for p in skill.rglob("*") if p.is_file()
-             and "__pycache__" not in p.parts]
+             and "__pycache__" not in p.parts and ".git" not in p.parts]
     text_ext = {".py", ".md", ".json", ".txt", ".yaml", ".yml", ".svg", ".csv", ".tex"}
     bad = [str(p.relative_to(skill)) for p in files
            if p.suffix.lower() not in text_ext or b"\x00" in p.read_bytes()[:4096]]
