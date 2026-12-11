@@ -274,8 +274,9 @@ change records, artifacts and any `output_contract` fields from `case.json`
   preferable when supplied.
 - The Skill cannot certify scientific correctness, only source-located consistency
   and format/inheritance integrity.
-- No public GitHub repository is shipped in this package; the skill, scripts,
-  schema, tests and synthetic example are self-contained here.
+- Public repository: https://github.com/jiachaodong1/academic-ppt-template-adapter-skill
+  (see GITHUB_URL.txt); the skill, scripts, schema, tests and synthetic example
+  are self-contained in this package.
 
 ## Reference files
 
