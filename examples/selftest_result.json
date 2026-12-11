@@ -1,0 +1,786 @@
+{
+  "case_id": "auto-test-001",
+  "status": "partial",
+  "summary": "10 slides built from 10 plan slides; audit success; export ok.",
+  "inputs": {
+    "input_dir": "testin",
+    "template": "testin/template.pptx",
+    "starting_deck": null,
+    "sources": [
+      "testin/paper.pdf"
+    ],
+    "case_json": {
+      "case_id": "auto-test-001",
+      "title": "Adaptive Sampling for Low-Cost Water Quality Monitoring",
+      "audience": "interdisciplinary water-quality seminar",
+      "duration_min": 12,
+      "slide_count": 10,
+      "output_contract": {
+        "deck": {
+          "path": "outputs/deck.pptx"
+        },
+        "result": {
+          "path": "outputs/result.json"
+        }
+      }
+    }
+  },
+  "outputs": {
+    "pptx": "testout2/deck.pptx",
+    "pdf": "testout2/deck.pdf",
+    "previews_dir": "testout2/previews",
+    "evidence_map_json": "testout2/evidence_map.json",
+    "evidence_map_md": "testout2/evidence_map.md",
+    "audit_json": "testout2/audit.json",
+    "build_log": "testout2/build_log.json",
+    "render_report": "testout2/render_report.json",
+    "source_index": "testout2/source_index.json",
+    "template_profile": "testout2/template_profile.json",
+    "result_json": "testout2/result.json"
+  },
+  "deck": {
+    "slide_count": 10,
+    "slides": [
+      {
+        "index": 1,
+        "title": "Adaptive Sampling for Low-Cost Water Quality Monitoring",
+        "role": "title",
+        "layout": "封面 Cover"
+      },
+      {
+        "index": 2,
+        "title": "Abstract",
+        "role": "bullets",
+        "layout": "内容 Content"
+      },
+      {
+        "index": 3,
+        "title": "Weekly AUROC of the adaptive policy over the 12-week monitoring season (n = 240 sites).",
+        "role": "figure",
+        "layout": "内容 Content"
+      },
+      {
+        "index": 4,
+        "title": "AUROC by sampling strategy (n = 240 sites, p = 0.003).",
+        "role": "figure",
+        "layout": "内容 Content"
+      },
+      {
+        "index": 5,
+        "title": "1 Introduction",
+        "role": "bullets",
+        "layout": "内容 Content"
+      },
+      {
+        "index": 6,
+        "title": "2.1 Study design",
+        "role": "bullets",
+        "layout": "内容 Content"
+      },
+      {
+        "index": 7,
+        "title": "3 Results",
+        "role": "bullets",
+        "layout": "内容 Content"
+      },
+      {
+        "index": 8,
+        "title": "4 Discussion",
+        "role": "bullets",
+        "layout": "内容 Content"
+      },
+      {
+        "index": 9,
+        "title": "Monitoring outcomes by sampling policy.",
+        "role": "table",
+        "layout": "内容 Content"
+      },
+      {
+        "index": 10,
+        "title": "5 Conclusion",
+        "role": "conclusion",
+        "layout": "内容 Content"
+      }
+    ],
+    "layouts_used": [
+      "内容 Content",
+      "封面 Cover"
+    ],
+    "continuation_slides": 0
+  },
+  "checks": {
+    "gates": {
+      "package": {
+        "status": "pass",
+        "detail": {
+          "slides": 10,
+          "slide_size_in": [
+            13.333,
+            7.5
+          ],
+          "template_slide_size_in": [
+            13.333,
+            7.5
+          ]
+        }
+      },
+      "theme_preserved": {
+        "status": "pass",
+        "detail": {
+          "theme_hashes_equal": true,
+          "contrast": {
+            "body_on_bg": 17.06,
+            "accent1_on_bg": 8.86
+          },
+          "fonts": {
+            "major": {
+              "requested": "Liberation Sans",
+              "matched": "Liberation Sans",
+              "exact": true,
+              "path": "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+            },
+            "minor": {
+              "requested": "Noto Sans CJK SC",
+              "matched": "DejaVu Sans",
+              "exact": false,
+              "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+            }
+          }
+        }
+      },
+      "layout_inheritance": {
+        "status": "pass",
+        "detail": {
+          "template_layout_parts": 11,
+          "slides_checked": 10
+        }
+      },
+      "text_fit": {
+        "status": "pass",
+        "detail": {
+          "overflow_count": 0,
+          "overflows": [],
+          "outside_slide": []
+        }
+      },
+      "no_overlap": {
+        "status": "pass",
+        "detail": {
+          "overlap_count": 0,
+          "overlaps": []
+        }
+      },
+      "content_coverage": {
+        "status": "pass",
+        "detail": {
+          "plan_slides": 10,
+          "with_evidence": 10,
+          "coverage": 1.0,
+          "problems": []
+        }
+      },
+      "figure_integrity": {
+        "status": "pass",
+        "detail": {
+          "pictures": [
+            {
+              "slide": 3,
+              "name": "Picture 6",
+              "px": [
+                1768,
+                1101
+              ],
+              "display_in": [
+                6.503,
+                4.05
+              ],
+              "aspect_native": 1.6058,
+              "aspect_display": 1.6058,
+              "aspect_delta": 0.0,
+              "crop": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "effective_dpi": 271.9
+            },
+            {
+              "slide": 4,
+              "name": "Picture 6",
+              "px": [
+                1700,
+                1059
+              ],
+              "display_in": [
+                6.501,
+                4.05
+              ],
+              "aspect_native": 1.6053,
+              "aspect_display": 1.6053,
+              "aspect_delta": 0.0,
+              "crop": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "effective_dpi": 261.5
+            }
+          ],
+          "issues": 0,
+          "numbers_seen": [
+            {
+              "slide": 3,
+              "kind": "Figure",
+              "number": "1"
+            },
+            {
+              "slide": 3,
+              "kind": "Figure",
+              "number": "1"
+            },
+            {
+              "slide": 4,
+              "kind": "Figure",
+              "number": "2"
+            },
+            {
+              "slide": 4,
+              "kind": "Figure",
+              "number": "2"
+            },
+            {
+              "slide": 9,
+              "kind": "Table",
+              "number": "1"
+            }
+          ]
+        }
+      },
+      "readability": {
+        "status": "pass",
+        "detail": {
+          "body_floor_pt": 14.0,
+          "title_floor_pt": 22.0,
+          "aux_floor_pt": 9.0,
+          "violations": [],
+          "per_slide_min_pt": [
+            {
+              "slide": 1,
+              "body": null,
+              "title": 39.6,
+              "aux": 32.0
+            },
+            {
+              "slide": 2,
+              "body": 30.4,
+              "title": 44.0,
+              "aux": 9.0
+            },
+            {
+              "slide": 3,
+              "body": null,
+              "title": 30.8,
+              "aux": 9.0
+            },
+            {
+              "slide": 4,
+              "body": null,
+              "title": 33.0,
+              "aux": 9.0
+            },
+            {
+              "slide": 5,
+              "body": 25.6,
+              "title": 44.0,
+              "aux": 9.0
+            },
+            {
+              "slide": 6,
+              "body": 32.0,
+              "title": 44.0,
+              "aux": 9.0
+            },
+            {
+              "slide": 7,
+              "body": 32.0,
+              "title": 44.0,
+              "aux": 9.0
+            },
+            {
+              "slide": 8,
+              "body": 32.0,
+              "title": 44.0,
+              "aux": 9.0
+            },
+            {
+              "slide": 9,
+              "body": null,
+              "title": 44.0,
+              "aux": 9.0
+            },
+            {
+              "slide": 10,
+              "body": 32.0,
+              "title": 44.0,
+              "aux": 9.0
+            }
+          ]
+        }
+      },
+      "batch_consistency": {
+        "status": "pass",
+        "detail": {
+          "issues": [],
+          "footer": "Adaptive Sampling for Low-Cost Water Quality Monitoring",
+          "page_numbers": true
+        }
+      },
+      "grounding": {
+        "status": "pass",
+        "detail": {
+          "available": true,
+          "ungrounded_numbers": [],
+          "quote_issues": 0
+        }
+      },
+      "export_render": {
+        "status": "pass",
+        "detail": {
+          "status": "ok",
+          "pdf": "testout2/deck.pdf",
+          "pages": 10,
+          "expected_pages": 10,
+          "fonts": [
+            "DejaVuSans",
+            "DejaVuSans-Bold",
+            "LiberationSans"
+          ],
+          "substitutions": [
+            {
+              "family": "Noto Sans CJK SC",
+              "role": "minor_latin",
+              "pdf_fonts_present": [
+                "DejaVuSans",
+                "DejaVuSans-Bold"
+              ]
+            }
+          ],
+          "per_slide_issues": 0
+        }
+      }
+    },
+    "audit_status": "success",
+    "errors": 0,
+    "warnings": 1,
+    "render_status": "ok",
+    "render_pages": 10,
+    "font_substitutions": [
+      {
+        "family": "Noto Sans CJK SC",
+        "role": "minor_latin",
+        "pdf_fonts_present": [
+          "DejaVuSans",
+          "DejaVuSans-Bold"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "slide_count": 10,
+    "unresolved_locators": 0,
+    "status": "verified"
+  },
+  "sources": [
+    {
+      "path": "testin/paper.pdf",
+      "sha256": "4a0d607178f40c30793510c6d7339321539e5c422052cdbf22c02350adc3b689"
+    }
+  ],
+  "uncertainties": [
+    "no authored plan: built from auto_plan.py extractive draft; review claims and figures against the source",
+    "theme: theme minor font 'Noto Sans CJK SC' is not installed; renderer will substitute 'DejaVu Sans'"
+  ],
+  "changes": {
+    "plan_path_resolutions": [
+      {
+        "slide": 3,
+        "from": "testwork2/figures/p2_Figure1.png",
+        "to": "/tmp/playground-run-788-JDJ1JG/testwork2/figures/p2_Figure1.png"
+      },
+      {
+        "slide": 4,
+        "from": "testwork2/figures/p3_Figure2.png",
+        "to": "/tmp/playground-run-788-JDJ1JG/testwork2/figures/p3_Figure2.png"
+      }
+    ],
+    "build_decisions": [
+      {
+        "slide": 1,
+        "decision": "title_fit",
+        "base_pt": 44.0,
+        "chosen_scale": 0.9,
+        "overflow": false,
+        "estimated_height_in": 1.51,
+        "box_h_in": 1.6076,
+        "explicit_font_size": true
+      },
+      {
+        "slide": 2,
+        "decision": "title_fit",
+        "base_pt": 44.0,
+        "chosen_scale": 1.0,
+        "overflow": false,
+        "estimated_height_in": 0.95,
+        "box_h_in": 1.25,
+        "explicit_font_size": false
+      },
+      {
+        "slide": 2,
+        "decision": "body_fit",
+        "placeholder_idx": 1,
+        "base_pt_l1": 32.0,
+        "chosen_scale": 0.95,
+        "overflow": false,
+        "estimated_height_in": 4.64,
+        "box_h_in": 4.9497,
+        "paragraphs": 4,
+        "explicit_font_size": true
+      },
+      {
+        "slide": 3,
+        "decision": "title_fit",
+        "base_pt": 44.0,
+        "chosen_scale": 0.7,
+        "overflow": false,
+        "estimated_height_in": 1.18,
+        "box_h_in": 1.25,
+        "explicit_font_size": true
+      },
+      {
+        "slide": 4,
+        "decision": "title_fit",
+        "base_pt": 44.0,
+        "chosen_scale": 0.75,
+        "overflow": false,
+        "estimated_height_in": 0.71,
+        "box_h_in": 1.25,
+        "explicit_font_size": true
+      },
+      {
+        "slide": 5,
+        "decision": "title_fit",
+        "base_pt": 44.0,
+        "chosen_scale": 1.0,
+        "overflow": false,
+        "estimated_height_in": 0.95,
+        "box_h_in": 1.25,
+        "explicit_font_size": false
+      },
+      {
+        "slide": 5,
+        "decision": "body_fit",
+        "placeholder_idx": 1,
+        "base_pt_l1": 32.0,
+        "chosen_scale": 0.8,
+        "overflow": false,
+        "estimated_height_in": 3.91,
+        "box_h_in": 4.9497,
+        "paragraphs": 4,
+        "explicit_font_size": true
+      },
+      {
+        "slide": 6,
+        "decision": "title_fit",
+        "base_pt": 44.0,
+        "chosen_scale": 1.0,
+        "overflow": false,
+        "estimated_height_in": 0.95,
+        "box_h_in": 1.25,
+        "explicit_font_size": false
+      },
+      {
+        "slide": 6,
+        "decision": "body_fit",
+        "placeholder_idx": 1,
+        "base_pt_l1": 32.0,
+        "chosen_scale": 1.0,
+        "overflow": false,
+        "estimated_height_in": 4.89,
+        "box_h_in": 4.9497,
+        "paragraphs": 4,
+        "explicit_font_size": false
+      },
+      {
+        "slide": 7,
+        "decision": "title_fit",
+        "base_pt": 44.0,
+        "chosen_scale": 1.0,
+        "overflow": false,
+        "estimated_height_in": 0.95,
+        "box_h_in": 1.25,
+        "explicit_font_size": false
+      },
+      {
+        "slide": 7,
+        "decision": "body_fit",
+        "placeholder_idx": 1,
+        "base_pt_l1": 32.0,
+        "chosen_scale": 1.0,
+        "overflow": false,
+        "estimated_height_in": 4.89,
+        "box_h_in": 4.9497,
+        "paragraphs": 4,
+        "explicit_font_size": false
+      },
+      {
+        "slide": 8,
+        "decision": "title_fit",
+        "base_pt": 44.0,
+        "chosen_scale": 1.0,
+        "overflow": false,
+        "estimated_height_in": 0.95,
+        "box_h_in": 1.25,
+        "explicit_font_size": false
+      },
+      {
+        "slide": 8,
+        "decision": "body_fit",
+        "placeholder_idx": 1,
+        "base_pt_l1": 32.0,
+        "chosen_scale": 1.0,
+        "overflow": false,
+        "estimated_height_in": 2.98,
+        "box_h_in": 4.9497,
+        "paragraphs": 2,
+        "explicit_font_size": false
+      },
+      {
+        "slide": 9,
+        "decision": "title_fit",
+        "base_pt": 44.0,
+        "chosen_scale": 1.0,
+        "overflow": false,
+        "estimated_height_in": 0.95,
+        "box_h_in": 1.25,
+        "explicit_font_size": false
+      },
+      {
+        "slide": 10,
+        "decision": "title_fit",
+        "base_pt": 44.0,
+        "chosen_scale": 1.0,
+        "overflow": false,
+        "estimated_height_in": 0.95,
+        "box_h_in": 1.25,
+        "explicit_font_size": false
+      },
+      {
+        "slide": 10,
+        "decision": "body_fit",
+        "placeholder_idx": 1,
+        "base_pt_l1": 32.0,
+        "chosen_scale": 1.0,
+        "overflow": false,
+        "estimated_height_in": 3.67,
+        "box_h_in": 4.9497,
+        "paragraphs": 3,
+        "explicit_font_size": false
+      }
+    ],
+    "removed_template_slides": null,
+    "theme_unchanged": true
+  },
+  "artifacts": [
+    {
+      "path": "audit.json",
+      "bytes": 6276,
+      "sha256": "595582567f9e0123b494bf4f59405ddff59b2d5565b9fdb22fc35a424c88235c"
+    },
+    {
+      "path": "audit.md",
+      "bytes": 499,
+      "sha256": "9905670e684dfb7adcb5c4f284ffd18b8861aa5d599a9d88379719c518ee70f4"
+    },
+    {
+      "path": "build_log.json",
+      "bytes": 11282,
+      "sha256": "c38ccbcd9ee3752a9fea6bf83adb11f2d97ab102bfc95aa2599e0873e5a0f88d"
+    },
+    {
+      "path": "deck.pdf",
+      "bytes": 202419,
+      "sha256": "77678127248fd077a7d8585e55ab9176ad88bbe55ca335dad05e6efb12ee9ca3"
+    },
+    {
+      "path": "deck.pptx",
+      "bytes": 168668,
+      "sha256": "f61daad870006fb5aea3992759fce202989af63866958a3b46619a1873e38ab7"
+    },
+    {
+      "path": "evidence_map.json",
+      "bytes": 14894,
+      "sha256": "6783dd0a939703d1b56301999ade89d6d92d7c910df02e91c90f46ab6061a6e5"
+    },
+    {
+      "path": "evidence_map.md",
+      "bytes": 3227,
+      "sha256": "3aa96afc13e2daf7b4c2dfcddab024dd51438a735bef883d54a8e74583e86a7b"
+    },
+    {
+      "path": "figures/p2_Figure1.png",
+      "bytes": 79627,
+      "sha256": "3f199eff834143329702b2684cec48c2136534577cacfd5226c5006d19617e89"
+    },
+    {
+      "path": "figures/p3_Figure2.png",
+      "bytes": 60593,
+      "sha256": "4b5fe26e2169d9fd61a13c28211cb4299e9a5eb1c5697624e05736ec3cc8344a"
+    },
+    {
+      "path": "inputs.json",
+      "bytes": 2983,
+      "sha256": "c3bcf1d324c4d40934fd763c3b184833db843ff044a07e87de728b6b601e3ce9"
+    },
+    {
+      "path": "plan.json",
+      "bytes": 12032,
+      "sha256": "9893b36e434e3e82924f56c64da53e9aa6f3ca120ace1e0e8b10bdd375884fec"
+    },
+    {
+      "path": "previews/slide-01.png",
+      "bytes": 37168,
+      "sha256": "5bbe8f5e7f13b918f7c9705b18fc70c0c8897de803b5c514ef8b207d224b2eab"
+    },
+    {
+      "path": "previews/slide-02.png",
+      "bytes": 110109,
+      "sha256": "ce1966786d12febe92865049f463147a368659e9f556b7010fa75509f314912a"
+    },
+    {
+      "path": "previews/slide-03.png",
+      "bytes": 89877,
+      "sha256": "558c474c8911bb2f9fcef41ea628383a7fae802f41a1ef0353784ba0f5873029"
+    },
+    {
+      "path": "previews/slide-04.png",
+      "bytes": 63976,
+      "sha256": "f536c51fd696aeaba4c7f469bb2f9b6c1192eb3bb5f36b99546c57d29c8b4a33"
+    },
+    {
+      "path": "previews/slide-05.png",
+      "bytes": 94591,
+      "sha256": "52f116acd67dc8b99d22b6799e6b478c5aa3e53318f0b1140b7a6e2ffa36bf7a"
+    },
+    {
+      "path": "previews/slide-06.png",
+      "bytes": 92241,
+      "sha256": "12838d5723b6075ada2911e32402827c28f33af742d91b042438dbbf1904d2f1"
+    },
+    {
+      "path": "previews/slide-07.png",
+      "bytes": 99765,
+      "sha256": "8fbe6b1904d6ef944df87d1674a2e1af9db588fe42de83faf49053e646a3944b"
+    },
+    {
+      "path": "previews/slide-08.png",
+      "bytes": 63513,
+      "sha256": "00b7df7f1b35318986cfcf58b6483ed940f2dfa59d73ca5ec0ca3153dce82931"
+    },
+    {
+      "path": "previews/slide-09.png",
+      "bytes": 50067,
+      "sha256": "d807674743c0c506d5a7325d3e24bf42ee8e927823a6e45842a37e6dac6f7391"
+    },
+    {
+      "path": "previews/slide-10.png",
+      "bytes": 70688,
+      "sha256": "42a5d9eefff3ea7f2aa236726f9087d82e0f4ea993832b49506f26dcae096a62"
+    },
+    {
+      "path": "render_report.json",
+      "bytes": 5518,
+      "sha256": "84802d72032efd83ac74fa658222262fccef41ba4bf2411746da4ffb13c9bb53"
+    },
+    {
+      "path": "slide_manifest.json",
+      "bytes": 36783,
+      "sha256": "227f351aeb06d248fe81a79a7ebb3d6b16cc69f8e510ce6d6e437b384f6215f6"
+    },
+    {
+      "path": "source_index.json",
+      "bytes": 21585,
+      "sha256": "b53de186719309e4c7e01325b7b44649ed67925765a961ce1d150d5f44974dda"
+    },
+    {
+      "path": "source_text.md",
+      "bytes": 3962,
+      "sha256": "48554b939413cd2fa041e2162070e0719ce7d06a87817b9794719dbe7a73a275"
+    },
+    {
+      "path": "template_profile.json",
+      "bytes": 38406,
+      "sha256": "3e1c9e711593d301d58f39da4cf5ec0a0a4877f640963c918be170bb37509a74"
+    },
+    {
+      "path": "template_profile.md",
+      "bytes": 1462,
+      "sha256": "d04c01608c51396894d12f6807611f2c0069a506c4e2e55bc26cb1f7eed155b0"
+    }
+  ],
+  "steps": [
+    {
+      "script": "discover_inputs.py",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "script": "template_introspect.py",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "script": "source_index.py",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "script": "auto_plan.py",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "script": "build_deck.py",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "script": "render_export.py",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "script": "audit_deck.py",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "script": "make_evidence.py",
+      "returncode": 0,
+      "stderr_tail": ""
+    }
+  ],
+  "limitations": [],
+  "output_contract_source": {
+    "deck": {
+      "path": "outputs/deck.pptx"
+    },
+    "result": {
+      "path": "outputs/result.json"
+    }
+  },
+  "result": {
+    "path": "outputs/result.json"
+  }
+}

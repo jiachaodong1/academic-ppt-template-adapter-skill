@@ -1,0 +1,11 @@
+{
+  "case_id": "selftest-001",
+  "task": "Build a 10-slide academic talk from paper.pdf using template.pptx.",
+  "audience": "interdisciplinary water-quality seminar",
+  "duration_min": 12,
+  "slide_count": 10,
+  "template": "template.pptx",
+  "sources": ["paper.pdf"],
+  "figures": ["fig1.png", "fig2.png"],
+  "output_contract": {"pptx": "deck.pptx", "pdf": "deck.pdf", "evidence_map": "evidence_map.json", "result": "result.json"}
+}

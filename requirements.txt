@@ -1,0 +1,9 @@
+# Python dependencies
+python-pptx>=1.0,<2
+lxml>=5.0
+Pillow>=10.0
+PyMuPDF>=1.24
+cairosvg>=2.7        # optional: rasterise SVG figure sources
+# External renderer (required for export verification)
+#   LibreOffice Impress (`soffice`) on PATH, or set PPTX_SOFFICE to a wrapper.
+# Fonts: theme fonts should be installed; `fc-match` is used to report availability.

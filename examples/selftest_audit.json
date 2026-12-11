@@ -1,0 +1,286 @@
+{
+  "case_id": "auto-test-001",
+  "generated_utc": "2026-12-11T18:04:42+00:00",
+  "status": "success",
+  "gates": {
+    "package": {
+      "status": "pass",
+      "detail": {
+        "slides": 10,
+        "slide_size_in": [
+          13.333,
+          7.5
+        ],
+        "template_slide_size_in": [
+          13.333,
+          7.5
+        ]
+      }
+    },
+    "theme_preserved": {
+      "status": "pass",
+      "detail": {
+        "theme_hashes_equal": true,
+        "contrast": {
+          "body_on_bg": 17.06,
+          "accent1_on_bg": 8.86
+        },
+        "fonts": {
+          "major": {
+            "requested": "Liberation Sans",
+            "matched": "Liberation Sans",
+            "exact": true,
+            "path": "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+          },
+          "minor": {
+            "requested": "Noto Sans CJK SC",
+            "matched": "DejaVu Sans",
+            "exact": false,
+            "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+          }
+        }
+      }
+    },
+    "layout_inheritance": {
+      "status": "pass",
+      "detail": {
+        "template_layout_parts": 11,
+        "slides_checked": 10
+      }
+    },
+    "text_fit": {
+      "status": "pass",
+      "detail": {
+        "overflow_count": 0,
+        "overflows": [],
+        "outside_slide": []
+      }
+    },
+    "no_overlap": {
+      "status": "pass",
+      "detail": {
+        "overlap_count": 0,
+        "overlaps": []
+      }
+    },
+    "content_coverage": {
+      "status": "pass",
+      "detail": {
+        "plan_slides": 10,
+        "with_evidence": 10,
+        "coverage": 1.0,
+        "problems": []
+      }
+    },
+    "figure_integrity": {
+      "status": "pass",
+      "detail": {
+        "pictures": [
+          {
+            "slide": 3,
+            "name": "Picture 6",
+            "px": [
+              1768,
+              1101
+            ],
+            "display_in": [
+              6.503,
+              4.05
+            ],
+            "aspect_native": 1.6058,
+            "aspect_display": 1.6058,
+            "aspect_delta": 0.0,
+            "crop": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "effective_dpi": 271.9
+          },
+          {
+            "slide": 4,
+            "name": "Picture 6",
+            "px": [
+              1700,
+              1059
+            ],
+            "display_in": [
+              6.501,
+              4.05
+            ],
+            "aspect_native": 1.6053,
+            "aspect_display": 1.6053,
+            "aspect_delta": 0.0,
+            "crop": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "effective_dpi": 261.5
+          }
+        ],
+        "issues": 0,
+        "numbers_seen": [
+          {
+            "slide": 3,
+            "kind": "Figure",
+            "number": "1"
+          },
+          {
+            "slide": 3,
+            "kind": "Figure",
+            "number": "1"
+          },
+          {
+            "slide": 4,
+            "kind": "Figure",
+            "number": "2"
+          },
+          {
+            "slide": 4,
+            "kind": "Figure",
+            "number": "2"
+          },
+          {
+            "slide": 9,
+            "kind": "Table",
+            "number": "1"
+          }
+        ]
+      }
+    },
+    "readability": {
+      "status": "pass",
+      "detail": {
+        "body_floor_pt": 14.0,
+        "title_floor_pt": 22.0,
+        "aux_floor_pt": 9.0,
+        "violations": [],
+        "per_slide_min_pt": [
+          {
+            "slide": 1,
+            "body": null,
+            "title": 39.6,
+            "aux": 32.0
+          },
+          {
+            "slide": 2,
+            "body": 30.4,
+            "title": 44.0,
+            "aux": 9.0
+          },
+          {
+            "slide": 3,
+            "body": null,
+            "title": 30.8,
+            "aux": 9.0
+          },
+          {
+            "slide": 4,
+            "body": null,
+            "title": 33.0,
+            "aux": 9.0
+          },
+          {
+            "slide": 5,
+            "body": 25.6,
+            "title": 44.0,
+            "aux": 9.0
+          },
+          {
+            "slide": 6,
+            "body": 32.0,
+            "title": 44.0,
+            "aux": 9.0
+          },
+          {
+            "slide": 7,
+            "body": 32.0,
+            "title": 44.0,
+            "aux": 9.0
+          },
+          {
+            "slide": 8,
+            "body": 32.0,
+            "title": 44.0,
+            "aux": 9.0
+          },
+          {
+            "slide": 9,
+            "body": null,
+            "title": 44.0,
+            "aux": 9.0
+          },
+          {
+            "slide": 10,
+            "body": 32.0,
+            "title": 44.0,
+            "aux": 9.0
+          }
+        ]
+      }
+    },
+    "batch_consistency": {
+      "status": "pass",
+      "detail": {
+        "issues": [],
+        "footer": "Adaptive Sampling for Low-Cost Water Quality Monitoring",
+        "page_numbers": true
+      }
+    },
+    "grounding": {
+      "status": "pass",
+      "detail": {
+        "available": true,
+        "ungrounded_numbers": [],
+        "quote_issues": 0
+      }
+    },
+    "export_render": {
+      "status": "pass",
+      "detail": {
+        "status": "ok",
+        "pdf": "testout2/deck.pdf",
+        "pages": 10,
+        "expected_pages": 10,
+        "fonts": [
+          "DejaVuSans",
+          "DejaVuSans-Bold",
+          "LiberationSans"
+        ],
+        "substitutions": [
+          {
+            "family": "Noto Sans CJK SC",
+            "role": "minor_latin",
+            "pdf_fonts_present": [
+              "DejaVuSans",
+              "DejaVuSans-Bold"
+            ]
+          }
+        ],
+        "per_slide_issues": 0
+      }
+    }
+  },
+  "findings": [
+    {
+      "area": "theme",
+      "severity": "warn",
+      "message": "theme minor font 'Noto Sans CJK SC' is not installed; renderer will substitute 'DejaVu Sans'",
+      "slide": null
+    }
+  ],
+  "counts": {
+    "errors": 0,
+    "warnings": 1
+  },
+  "files": {
+    "pptx": "testout2/deck.pptx",
+    "template": "testin/template.pptx",
+    "plan": "testwork2/plan.resolved.json",
+    "manifest": "testwork2/slide_manifest.json"
+  },
+  "limitations": []
+}

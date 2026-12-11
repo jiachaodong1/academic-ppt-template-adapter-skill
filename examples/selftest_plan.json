@@ -1,0 +1,321 @@
+{
+  "case_id": "auto-test-001",
+  "title": "Adaptive Sampling for Low-Cost Water Quality Monitoring",
+  "meta": {
+    "source_kind": "auto_draft",
+    "language": "en",
+    "audience": "interdisciplinary water-quality seminar",
+    "duration_min": 12,
+    "slide_count": 10,
+    "min_body_pt": 14,
+    "min_title_pt": 22,
+    "continuation_suffix": " (cont.)",
+    "footer": "Adaptive Sampling for Low-Cost Water Quality Monitoring",
+    "page_numbers": true,
+    "warning": "auto-generated extractive draft from the indexed source; review claims, numbers, figure captions and notes against the paper before presenting"
+  },
+  "slides": [
+    {
+      "role": "title",
+      "title": "Adaptive Sampling for Low-Cost Water Quality Monitoring",
+      "subtitle": "A. Rivera, B. Chen, C. Okafor",
+      "takeaway": "Adaptive Sampling for Low-Cost Water Quality Monitoring A. Rivera, B. Chen, C. Okafor — Example University Abstract. Fixed monitoring schedules visit each site twice per season",
+      "notes": "Open with the paper's own framing on p.1. State the question, why it matters and what the audience will see.",
+      "evidence": [
+        {
+          "ref": "p.1 Abstract",
+          "quote": "Adaptive Sampling for Low-Cost Water Quality Monitoring A. Rivera, B. Chen, C. Okafor — Example University Abstract. Fixed monitoring schedules visit each site"
+        }
+      ]
+    },
+    {
+      "role": "bullets",
+      "title": "Abstract",
+      "bullets": [
+        {
+          "text": "We evaluate a two-stage adaptive sampler on 240 sites over 12 weeks.",
+          "level": 0
+        },
+        {
+          "text": "Stage 1 screens all sites with a turbidity proxy; stage 2 sends full assays to the 25% highest-risk sites.",
+          "level": 0
+        },
+        {
+          "text": "The assay budget stays at 60 samples per week.",
+          "level": 0
+        },
+        {
+          "text": "Adaptive sampling improved AUROC from 0.71 to 0.82 (p = 0.003) and detected 14 of 18 contamination events, versus 9 under a fixed schedule.",
+          "level": 0
+        }
+      ],
+      "takeaway": "We evaluate a two-stage adaptive sampler on 240 sites over 12 weeks.",
+      "notes": "Source: p.1 Abstract. Read the numbers exactly as shown; flag uncertainty if the paper does.",
+      "evidence": [
+        {
+          "ref": "p.1 Abstract",
+          "quote": "We evaluate a two-stage adaptive sampler on 240 sites over 12 weeks."
+        },
+        {
+          "ref": "p.1 Abstract",
+          "quote": "Stage 1 screens all sites with a turbidity proxy; stage 2 sends full assays to the 25% highest-risk sites."
+        },
+        {
+          "ref": "p.1 Abstract",
+          "quote": "The assay budget stays at 60 samples per week."
+        }
+      ]
+    },
+    {
+      "role": "figure",
+      "title": "Weekly AUROC of the adaptive policy over the 12-week monitoring season (n = 240 sites).",
+      "figure": {
+        "path": "/tmp/playground-run-788-JDJ1JG/testwork2/figures/p2_Figure1.png",
+        "number": "Figure 1",
+        "caption": "Figure 1. Weekly AUROC of the adaptive policy over the 12-week monitoring season (n = 240 sites).",
+        "ref": "p.2 Figure 1"
+      },
+      "takeaway": "Figure 1. Weekly AUROC of the adaptive policy over the 12-week monitoring season (n = 240 sites).",
+      "notes": "Point at the axes and legend; state what Figure 1 shows and its caveat.",
+      "evidence": [
+        {
+          "ref": "p.2 Figure 1",
+          "quote": "Figure 1. Weekly AUROC of the adaptive policy over the 12-week monitoring season (n = 240 sites)."
+        }
+      ]
+    },
+    {
+      "role": "figure",
+      "title": "AUROC by sampling strategy (n = 240 sites, p = 0.003).",
+      "figure": {
+        "path": "/tmp/playground-run-788-JDJ1JG/testwork2/figures/p3_Figure2.png",
+        "number": "Figure 2",
+        "caption": "Figure 2. AUROC by sampling strategy (n = 240 sites, p = 0.003).",
+        "ref": "p.3 Figure 2"
+      },
+      "takeaway": "Figure 2. AUROC by sampling strategy (n = 240 sites, p = 0.003).",
+      "notes": "Point at the axes and legend; state what Figure 2 shows and its caveat.",
+      "evidence": [
+        {
+          "ref": "p.3 Figure 2",
+          "quote": "Figure 2. AUROC by sampling strategy (n = 240 sites, p = 0.003)."
+        }
+      ]
+    },
+    {
+      "role": "bullets",
+      "title": "1 Introduction",
+      "bullets": [
+        {
+          "text": "Surface-water monitoring budgets cap the number of site visits.",
+          "level": 0
+        },
+        {
+          "text": "Rare but harmful contamination events often last less than a week, so a fixed schedule with two visits per site per season can miss them entirely.",
+          "level": 0
+        },
+        {
+          "text": "Operators need a sampling policy that reallocates a fixed assay budget toward the sites most likely to be contaminated now.",
+          "level": 0
+        },
+        {
+          "text": "We ask whether a cheap weekly risk score can deliver that reallocation without new laboratory capacity.",
+          "level": 0
+        }
+      ],
+      "takeaway": "Surface-water monitoring budgets cap the number of site visits.",
+      "notes": "Source: p.1 1 Introduction. Read the numbers exactly as shown; flag uncertainty if the paper does.",
+      "evidence": [
+        {
+          "ref": "p.1 1 Introduction",
+          "quote": "Surface-water monitoring budgets cap the number of site visits."
+        },
+        {
+          "ref": "p.1 1 Introduction",
+          "quote": "Rare but harmful contamination events often last less than a week, so a fixed schedule with two visits per site per season can miss them entirely."
+        },
+        {
+          "ref": "p.1 1 Introduction",
+          "quote": "Operators need a sampling policy that reallocates a fixed assay budget toward the sites most likely to be contaminated now."
+        }
+      ]
+    },
+    {
+      "role": "bullets",
+      "title": "2.1 Study design",
+      "bullets": [
+        {
+          "text": "We monitored 240 river sites for 12 weeks.",
+          "level": 0
+        },
+        {
+          "text": "Stage 1 ranks all sites; stage 2 sends full laboratory assays to the 25% highest-risk sites.",
+          "level": 0
+        },
+        {
+          "text": "The total assay budget is 60 samples per week, identical to the fixed and random comparison policies.",
+          "level": 0
+        },
+        {
+          "text": "Allocation is a two-stage adaptive allocation: screen all sites, then assay the top 25%.",
+          "level": 0
+        }
+      ],
+      "takeaway": "We monitored 240 river sites for 12 weeks.",
+      "notes": "Source: p.1 2.1 Study design. Read the numbers exactly as shown; flag uncertainty if the paper does.",
+      "evidence": [
+        {
+          "ref": "p.1 2.1 Study design",
+          "quote": "We monitored 240 river sites for 12 weeks."
+        },
+        {
+          "ref": "p.1 2.1 Study design",
+          "quote": "Stage 1 ranks all sites; stage 2 sends full laboratory assays to the 25% highest-risk sites."
+        },
+        {
+          "ref": "p.1 2.1 Study design",
+          "quote": "The total assay budget is 60 samples per week, identical to the fixed and random comparison policies."
+        }
+      ]
+    },
+    {
+      "role": "bullets",
+      "title": "3 Results",
+      "bullets": [
+        {
+          "text": "Across 12 weeks the adaptive policy raised AUROC from 0.71 (95% CI 0.66–0.76) to 0.82 (0.78–0.86); p = 0.003.",
+          "level": 0
+        },
+        {
+          "text": "Detected contamination events rose from 9 to 14 of 18, and cost per detected event fell by 18%.",
+          "level": 0
+        },
+        {
+          "text": "Weekly AUROC of the adaptive policy over the 12-week monitoring season (n = 240 sites).",
+          "level": 0
+        },
+        {
+          "text": "Gains are largest in wet weeks (AUROC +0.14).",
+          "level": 0
+        }
+      ],
+      "takeaway": "Across 12 weeks the adaptive policy raised AUROC from 0.71 (95% CI 0.66–0.76) to 0.82 (0.78–0.86); p = 0.003.",
+      "notes": "Source: p.1 3 Results. Read the numbers exactly as shown; flag uncertainty if the paper does.",
+      "evidence": [
+        {
+          "ref": "p.2 3 Results",
+          "quote": "Across 12 weeks the adaptive policy raised AUROC from 0.71 (95% CI 0.66–0.76) to 0.82 (0.78–0.86); p = 0.003."
+        },
+        {
+          "ref": "p.2 3 Results",
+          "quote": "Detected contamination events rose from 9 to 14 of 18, and cost per detected event fell by 18%."
+        },
+        {
+          "ref": "p.2 3 Results",
+          "quote": "Weekly AUROC of the adaptive policy over the 12-week monitoring season (n = 240 sites)."
+        }
+      ]
+    },
+    {
+      "role": "bullets",
+      "title": "4 Discussion",
+      "bullets": [
+        {
+          "text": "For the same assay budget, adaptive sampling delivered five additional detections over 12 weeks and an 18% lower cost per detected event.",
+          "level": 0
+        },
+        {
+          "text": "The policy requires weekly rainfall forecasts and a functioning turbidity proxy.",
+          "level": 0
+        }
+      ],
+      "takeaway": "For the same assay budget, adaptive sampling delivered five additional detections over 12 weeks and an 18% lower cost per detected event.",
+      "notes": "Source: p.3 4 Discussion. Read the numbers exactly as shown; flag uncertainty if the paper does.",
+      "evidence": [
+        {
+          "ref": "p.3 4 Discussion",
+          "quote": "For the same assay budget, adaptive sampling delivered five additional detections over 12 weeks and an 18% lower cost per detected event."
+        },
+        {
+          "ref": "p.3 4 Discussion",
+          "quote": "The policy requires weekly rainfall forecasts and a functioning turbidity proxy."
+        }
+      ]
+    },
+    {
+      "role": "table",
+      "title": "Monitoring outcomes by sampling policy.",
+      "table": {
+        "headers": [
+          "Policy",
+          "Assays/week",
+          "Detected of 18",
+          "Cost per detection (USD)"
+        ],
+        "rows": [
+          [
+            "Fixed",
+            "60",
+            "9",
+            "1,420"
+          ],
+          [
+            "Random",
+            "60",
+            "11",
+            "1,210"
+          ],
+          [
+            "Adaptive",
+            "60",
+            "14",
+            "1,164"
+          ]
+        ],
+        "caption": "Table 1. Monitoring outcomes by sampling policy.",
+        "font_pt": 12,
+        "min_font_pt": 9
+      },
+      "takeaway": "Table 1. Monitoring outcomes by sampling policy.",
+      "notes": "Walk through the comparison row by row; give the source page.",
+      "evidence": [
+        {
+          "ref": "p.1 Table 1",
+          "quote": "Table 1. Monitoring outcomes by sampling policy."
+        }
+      ]
+    },
+    {
+      "role": "conclusion",
+      "title": "5 Conclusion",
+      "bullets": [
+        {
+          "text": "Adaptive sampling is a practical upgrade when forecasts are available.",
+          "level": 0
+        },
+        {
+          "text": "Next, we will test the policy in two basins with different industry mixes, and we will evaluate a proxy that targets industrial spikes.",
+          "level": 0
+        },
+        {
+          "text": "Chen & Okafor (2025).",
+          "level": 0
+        }
+      ],
+      "takeaway": "Adaptive sampling is a practical upgrade when forecasts are available.",
+      "notes": "Close on the paper's own conclusion and one limitation; do not overclaim.",
+      "evidence": [
+        {
+          "ref": "p.3 5 Conclusion",
+          "quote": "Adaptive sampling is a practical upgrade when forecasts are available."
+        }
+      ]
+    }
+  ],
+  "uncertainties": [
+    {
+      "issue": "plan.auto_draft",
+      "detail": "titles are section headings and bullets are verbatim source sentences; an agent should curate them into claims and verify every number"
+    }
+  ]
+}

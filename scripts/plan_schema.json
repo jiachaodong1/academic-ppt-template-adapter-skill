@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Academic PPT content plan",
+  "type": "object",
+  "required": ["case_id", "meta", "slides"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "title": {"type": "string"},
+    "meta": {
+      "type": "object",
+      "properties": {
+        "language": {"type": "string", "default": "en"},
+        "audience": {"type": "string"},
+        "duration_min": {"type": "number"},
+        "slide_count": {"type": "integer"},
+        "min_body_pt": {"type": "number", "default": 14},
+        "min_title_pt": {"type": "number", "default": 22},
+        "footer": {"type": "string"},
+        "page_numbers": {"type": "boolean", "default": true},
+        "continuation_suffix": {"type": "string", "default": " (cont.)"}
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "title"],
+        "properties": {
+          "role": {"enum": ["title", "section", "bullets", "two_col", "figure", "table", "conclusion", "references", "blank"]},
+          "title": {"type": "string"},
+          "subtitle": {"type": "string"},
+          "layout_hint": {"type": "string"},
+          "bullets": {"type": "array", "items": {"oneOf": [
+            {"type": "string"},
+            {"type": "object", "required": ["text"], "properties": {
+              "text": {"type": "string"}, "level": {"type": "integer", "minimum": 0, "maximum": 4},
+              "bold": {"type": "boolean"}}}
+          ]}},
+          "columns": {"type": "array", "items": {"type": "object", "properties": {"bullets": {"type": "array"}}}},
+          "figure": {"type": "object", "required": ["path"], "properties": {
+            "path": {"type": "string"}, "number": {"type": "string"},
+            "caption": {"type": "string"}, "ref": {"type": "string"}}},
+          "images": {"type": "array", "items": {"type": "object", "required": ["path"]}},
+          "table": {"type": "object", "properties": {
+            "headers": {"type": "array"}, "rows": {"type": "array"},
+            "caption": {"type": "string"}, "col_widths": {"type": "array"},
+            "font_pt": {"type": "number"}, "min_font_pt": {"type": "number"}}},
+          "notes": {"type": "string"},
+          "takeaway": {"type": "string"},
+          "evidence": {"type": "array", "items": {"oneOf": [
+            {"type": "string"},
+            {"type": "object", "properties": {"ref": {"type": "string"}, "quote": {"type": "string"},
+              "source": {"type": "string"}, "kind": {"type": "string"}}}
+          ]}}
+        }
+      }
+    }
+  }
+}
