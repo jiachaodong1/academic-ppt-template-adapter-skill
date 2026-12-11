@@ -81,6 +81,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--skill", default=str(Path(__file__).resolve().parent.parent))
     ap.add_argument("--keep", action="store_true")
+    ap.add_argument("--static", action="store_true",
+                    help="package checks only (no pptx/renderer needed)")
     args = ap.parse_args()
     skill = Path(args.skill).resolve()
     root = Path(tempfile.mkdtemp(prefix="academic-deck-selftest-"))
@@ -112,6 +114,17 @@ def main():
             except SyntaxError as e:
                 compile_errors.append(f"{p}: {e}")
     check("python_compile", not compile_errors, compile_errors[:3])
+
+    if args.static:
+        summary = {"skill": str(skill), "fixture": "synthetic", "static": True,
+                   "checks": checks,
+                   "passed": sum(c["status"] == "pass" for c in checks),
+                   "total": len(checks)}
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        if not args.keep:
+            import shutil
+            shutil.rmtree(root, ignore_errors=True)
+        return 0 if all(c["status"] == "pass" for c in checks) else 1
 
     # 2. synthetic end-to-end
     in_dir = make_fixtures(root)
